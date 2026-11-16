@@ -131,6 +131,14 @@ body {
 	object-position: center 50%;
 }
 
+.hero-slide-crop-lowered {
+	object-position: center 40%;
+}
+
+.hero-slide-crop-lowered-more {
+	object-position: center 30%;
+}
+
 .hero-carousel-arrow {
 	position: absolute;
 	z-index: 1;
