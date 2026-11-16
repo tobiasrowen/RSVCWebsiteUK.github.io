@@ -1,3 +1,4 @@
+// Cache the carousel elements and motion preference used by the controls below.
 const slides = Array.from(document.querySelectorAll(".hero-slide"));
 const carousel = document.querySelector(".hero-carousel");
 const dots = Array.from(document.querySelectorAll(".hero-carousel-dot"));
@@ -8,6 +9,7 @@ let activeSlide = slides.findIndex((slide) => slide.classList.contains("is-activ
 let autoPlayTimer;
 
 function showSlide(index) {
+	// Wrap at either end and keep the visible slide and accessible dot state in sync.
 	activeSlide = (index + slides.length) % slides.length;
 
 	slides.forEach((slide, slideIndex) => {
@@ -26,6 +28,7 @@ function stopAutoPlay() {
 
 function startAutoPlay() {
 	stopAutoPlay();
+	// Do not rotate when motion is reduced, the carousel is inactive, or it is in use.
 	if (
 		prefersReducedMotion ||
 		slides.length < 2 ||
@@ -39,6 +42,7 @@ function startAutoPlay() {
 }
 
 if (slides.length > 0) {
+	// Initialize the first valid slide and connect the carousel's controls and pause behavior.
 	if (activeSlide < 0) {
 		activeSlide = 0;
 	}
