@@ -260,6 +260,14 @@ body {
     min-width: 12rem;
 }
 
+.team-member-photo {
+    display: block;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 @media (max-width: 800px) {
     /* Stack the tables on narrow screens to avoid squeezing their contents. */
     .specifications-layout {
