@@ -7,8 +7,8 @@
         {
             "type": "editor-browser",
             "request": "launch",
-            "name": "Open About-The-Boat.html",
-            "url": "file:///home/toby-owen/Coding/git/RSVC-Website-UK/About-The-Boat.html"
+            "name": "Open homepage",
+            "url": "file://${workspaceFolder}/pages/HTML%20Homepage.html"
         }
     ]
 }
