@@ -32,8 +32,140 @@
         </nav>
     </header>
         <main>
-            <!-- Calendar content will go here. -->
-             <h1>Our Calendar</h1>
-             <p->2027 Calendar to be confirmed</p->
+             <!-- Month navigation is kept outside the grid so it remains visible while the dates change. -->
+             <div class="calendar-controls" aria-label="Calendar month controls">
+                 <button type="button" id="today-button" class="calendar-today">Today</button>
+                 <button type="button" id="previous-month" class="calendar-arrow" aria-label="Previous month">&#8249;</button>
+                 <button type="button" id="next-month" class="calendar-arrow" aria-label="Next month">&#8250;</button>
+                 <label for="month-select" class="visually-hidden">Month</label>
+                 <select id="month-select">
+                 </select>
+             </div>
+             <div id="calendar-grid" class="calendar-grid" aria-live="polite"></div>
         </main>
-    </header>
+    <script>
+        const calendarGrid = document.querySelector("#calendar-grid");
+        const monthSelect = document.querySelector("#month-select");
+        const previousMonth = document.querySelector("#previous-month");
+        const nextMonth = document.querySelector("#next-month");
+        const todayButton = document.querySelector("#today-button");
+
+        // Track the displayed month separately from 2027 so previous/next arrows can change years.
+        let currentYear = 2027;
+        let currentMonth = 0;
+
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+        // Add event labels with ISO date keys, for example:
+        // "2027-05-22": ["10am Racing", "2pm Club meeting"].
+        const events = {};
+
+        // Rebuild the dropdown around the displayed year so users can choose nearby years.
+        function updateMonthOptions() {
+            const selectedValue = monthSelect.value;
+            monthSelect.replaceChildren();
+
+            for (let year = currentYear - 1; year <= currentYear + 1; year += 1) {
+                monthNames.forEach((monthName, monthIndex) => {
+                    const option = document.createElement("option");
+                    option.value = `${year}-${monthIndex}`;
+                    option.textContent = `${monthName} ${year}`;
+                    monthSelect.appendChild(option);
+                });
+            }
+
+            monthSelect.value = `${currentYear}-${currentMonth}`;
+            if (!monthSelect.value) {
+                monthSelect.value = selectedValue;
+            }
+        }
+
+        // Render one month, including leading/trailing dates needed to complete the weekly rows.
+        function showMonth(monthIndex, year = currentYear) {
+            currentMonth = (monthIndex + 12) % 12;
+            currentYear = year + Math.floor(monthIndex / 12);
+            calendarGrid.replaceChildren();
+            const monthName = monthNames[currentMonth];
+            const month = document.createElement("section");
+            month.className = "calendar-month";
+
+            const days = document.createElement("div");
+            days.className = "calendar-days";
+
+            dayNames.forEach((dayName) => {
+                const label = document.createElement("div");
+                label.className = "calendar-weekday";
+                label.textContent = dayName.toUpperCase();
+                days.appendChild(label);
+            });
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            // Convert Sunday-based JavaScript dates into the Monday-first calendar layout.
+            const mondayBasedStart = (firstDay + 6) % 7;
+            const dayCount = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const gridStart = new Date(currentYear, currentMonth, 1 - mondayBasedStart);
+            const rowCount = Math.ceil((mondayBasedStart + dayCount) / 7);
+            // Keep each month at least five rows, and expand when a sixth row is required.
+            const totalCells = Math.max(35, rowCount * 7);
+
+            for (let index = 0; index < totalCells; index += 1) {
+                const dateValue = new Date(gridStart);
+                dateValue.setDate(gridStart.getDate() + index);
+                const day = dateValue.getDate();
+                const date = document.createElement("div");
+                date.className = "calendar-day";
+                // Dim dates that belong to the month before or after the displayed month.
+                if (dateValue.getMonth() !== currentMonth) {
+                    date.classList.add("calendar-day-outside");
+                }
+
+                const dateLabel = document.createElement("div");
+                dateLabel.className = "calendar-date";
+                dateLabel.textContent = day;
+                date.appendChild(dateLabel);
+
+                const isoDate = [
+                    dateValue.getFullYear(),
+                    String(dateValue.getMonth() + 1).padStart(2, "0"),
+                    String(day).padStart(2, "0")
+                ].join("-");
+
+                (events[isoDate] || []).forEach((eventText) => {
+                    const event = document.createElement("div");
+                    event.className = "calendar-event";
+                    event.textContent = eventText;
+                    date.appendChild(event);
+                });
+
+                date.setAttribute("aria-label", `${day} ${monthNames[dateValue.getMonth()]} ${dateValue.getFullYear()}`);
+                days.appendChild(date);
+            }
+
+            month.appendChild(days);
+            calendarGrid.appendChild(month);
+            updateMonthOptions();
+        }
+
+        monthSelect.addEventListener("change", () => {
+            const [year, monthIndex] = monthSelect.value.split("-").map(Number);
+            showMonth(monthIndex, year);
+        });
+        previousMonth.addEventListener("click", () => {
+            showMonth(currentMonth - 1);
+        });
+        nextMonth.addEventListener("click", () => {
+            showMonth(currentMonth + 1);
+        });
+        todayButton.addEventListener("click", () => {
+            const today = new Date();
+            showMonth(today.getMonth(), today.getFullYear());
+        });
+
+        showMonth(0);
+    </script>
+</body>
+</html>

@@ -284,6 +284,148 @@ body {
     transform: scale(1.15);
 }
 
+/* Full-width container for the displayed month. */
+.calendar-grid {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Calendar toolbar: Today, previous/next arrows, and the month/year selector. */
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1.5rem 1.5rem 0.75rem;
+}
+
+.calendar-controls button,
+.calendar-controls select {
+    min-height: 2.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 1.125rem;
+    background: #fff;
+    color: #333;
+    font: inherit;
+}
+
+.calendar-today {
+    padding: 0 1.1rem;
+    color: #174ea6;
+    cursor: pointer;
+}
+
+.calendar-arrow {
+    width: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+.calendar-controls select {
+    margin-left: 1.25rem;
+    min-width: 10.5rem;
+    border: 0;
+    border-radius: 0.35rem;
+    padding: 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.calendar-month {
+    min-width: 0;
+    background: #fff;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-top: 1px solid #e5e7eb;
+}
+
+.calendar-weekday,
+.calendar-day {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.calendar-weekday {
+    height: 3.75rem;
+    padding: 0.55rem 0.5rem 0;
+    color: #174ea6;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.calendar-day {
+    min-height: 7rem;
+    overflow: hidden;
+    padding: 0.35rem 0.35rem 0.25rem;
+}
+
+.calendar-date {
+    height: 1.5rem;
+    margin-bottom: 0.15rem;
+    color: #174ea6;
+    font-size: 0.85rem;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.calendar-day-outside .calendar-date {
+    color: #9ca3af;
+}
+
+.calendar-event {
+    overflow: hidden;
+    margin: 0.1rem 0;
+    border-radius: 0.2rem;
+    background: #e8f0fe;
+    color: #174ea6;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    padding: 0 0.35rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .calendar-controls {
+        margin-inline: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .calendar-controls select {
+        min-width: 10rem;
+        margin-left: 0.25rem;
+    }
+
+    .calendar-grid {
+        overflow-x: auto;
+    }
+
+    .calendar-days {
+        min-width: 44rem;
+    }
+
+    .calendar-day {
+        min-height: 6rem;
+    }
+}
+
 @media (max-width: 800px) {
     /* Stack the tables on narrow screens to avoid squeezing their contents. */
     .specifications-layout {
