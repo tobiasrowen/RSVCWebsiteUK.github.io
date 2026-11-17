@@ -5,11 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
+<<<<<<< HEAD
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost",
             "url": "http://localhost:8080",
             "webRoot": "${workspaceFolder}"
+=======
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open homepage",
+            "url": "file://${workspaceFolder}/index.html"
+>>>>>>> 10563ecd72ad54fbdbc42316354021858b3dcd63
         }
     ]
 }
