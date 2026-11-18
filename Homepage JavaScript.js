@@ -13,7 +13,9 @@ function showSlide(index) {
 	activeSlide = (index + slides.length) % slides.length;
 
 	slides.forEach((slide, slideIndex) => {
-		slide.classList.toggle("is-active", slideIndex === activeSlide);
+		const isActive = slideIndex === activeSlide;
+		slide.classList.toggle("is-active", isActive);
+		slide.toggleAttribute("aria-hidden", !isActive);
 	});
 	dots.forEach((dot, dotIndex) => {
 		const isActive = dotIndex === activeSlide;

@@ -389,6 +389,15 @@ body {
     color: #9ca3af;
 }
 
+.calendar-day-today .calendar-date {
+    width: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 50%;
+    background: #174ea6;
+    color: #fff;
+}
+
 .calendar-event {
     overflow: hidden;
     margin: 0.1rem 0;

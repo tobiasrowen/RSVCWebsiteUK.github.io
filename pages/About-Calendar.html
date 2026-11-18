@@ -50,9 +50,15 @@
         const nextMonth = document.querySelector("#next-month");
         const todayButton = document.querySelector("#today-button");
 
-        // Track the displayed month separately from 2027 so previous/next arrows can change years.
-        let currentYear = 2027;
-        let currentMonth = 0;
+        // Start the calendar on the user's current month and date.
+        const today = new Date();
+        const todayIso = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+        let currentYear = today.getFullYear();
+        let currentMonth = today.getMonth();
 
         const monthNames = [
             "January", "February", "March", "April", "May", "June",
@@ -63,6 +69,39 @@
         // Add event labels with ISO date keys, for example:
         // "2027-05-22": ["10am Racing", "2pm Club meeting"].
         const events = {};
+        const worldSailingChampions = "World Sailing Champions in Gdynia, Poland";
+        const worldSailingStart = new Date(2027, 6, 22);
+        const worldSailingEnd = new Date(2027, 7, 1);
+
+        for (
+            let dateValue = worldSailingStart;
+            dateValue <= worldSailingEnd;
+            dateValue.setDate(dateValue.getDate() + 1)
+        ) {
+            const isoDate = [
+                dateValue.getFullYear(),
+                String(dateValue.getMonth() + 1).padStart(2, "0"),
+                String(dateValue.getDate()).padStart(2, "0")
+            ].join("-");
+            events[isoDate] = [worldSailingChampions];
+        }
+
+        const ryaDinghyShow = "RYA Dinghy Show";
+        const ryaDinghyShowStart = new Date(2027, 1, 20);
+        const ryaDinghyShowEnd = new Date(2027, 1, 21);
+
+        for (
+            let dateValue = ryaDinghyShowStart;
+            dateValue <= ryaDinghyShowEnd;
+            dateValue.setDate(dateValue.getDate() + 1)
+        ) {
+            const isoDate = [
+                dateValue.getFullYear(),
+                String(dateValue.getMonth() + 1).padStart(2, "0"),
+                String(dateValue.getDate()).padStart(2, "0")
+            ].join("-");
+            events[isoDate] = [ryaDinghyShow];
+        }
 
         // Rebuild the dropdown around the displayed year so users can choose nearby years.
         function updateMonthOptions() {
@@ -133,6 +172,10 @@
                     String(dateValue.getMonth() + 1).padStart(2, "0"),
                     String(day).padStart(2, "0")
                 ].join("-");
+                if (isoDate === todayIso) {
+                    date.classList.add("calendar-day-today");
+                    date.setAttribute("aria-current", "date");
+                }
 
                 (events[isoDate] || []).forEach((eventText) => {
                     const event = document.createElement("div");
@@ -161,11 +204,11 @@
             showMonth(currentMonth + 1);
         });
         todayButton.addEventListener("click", () => {
-            const today = new Date();
-            showMonth(today.getMonth(), today.getFullYear());
+            const currentDate = new Date();
+            showMonth(currentDate.getMonth(), currentDate.getFullYear());
         });
 
-        showMonth(0);
+        showMonth(currentMonth, currentYear);
     </script>
 </body>
 </html>
