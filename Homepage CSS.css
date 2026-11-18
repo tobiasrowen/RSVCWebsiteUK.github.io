@@ -226,6 +226,142 @@ body {
     color: #333;
 }
 
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid #cbd5e1;
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: #174ea6;
+}
+
+.cookie-consent-button {
+    min-height: 2.5rem;
+    border: 1px solid #174ea6;
+    border-radius: 0.35rem;
+    padding: 0 1rem;
+    background: #174ea6;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+#cookie-consent-status {
+    min-height: 1.5rem;
+}
+
+.in-the-media {
+    margin: 2rem 1.5rem;
+}
+
+.media-videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.media-video-player,
+.media-video-player iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.media-video-player iframe {
+    border: 0;
+}
+
+.media-video-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    padding: 1rem;
+    color: #174ea6;
+    text-align: center;
+}
+
+.cookie-banner {
+    position: fixed;
+    z-index: 100;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 20%);
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-banner h2,
+.cookie-banner p {
+    margin: 0;
+}
+
+.cookie-banner-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.cookie-banner-actions button {
+    min-height: 2.5rem;
+    border: 1px solid #174ea6;
+    border-radius: 0.35rem;
+    padding: 0 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+#accept-cookies {
+    background: #174ea6;
+    color: #fff;
+}
+
+#decline-cookies {
+    background: #fff;
+    color: #174ea6;
+}
+
+@media (max-width: 600px) {
+    .media-videos {
+        grid-template-columns: 1fr;
+    }
+
+    .cookie-banner {
+        align-items: stretch;
+        flex-direction: column;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        left: 0.75rem;
+    }
+
+    .cookie-banner-actions {
+        justify-content: flex-end;
+    }
+}
+
 /* Places the main specifications and optional extras in columns when space allows. */
 .specifications-layout {
     display: grid;

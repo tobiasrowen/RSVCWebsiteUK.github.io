@@ -71,3 +71,78 @@ if (slides.length > 0) {
 	carousel.addEventListener("focusout", startAutoPlay);
 	startAutoPlay();
 }
+
+const cookieBanner = document.querySelector("#cookie-banner");
+const acceptCookiesButton = document.querySelector("#accept-cookies");
+const declineCookiesButton = document.querySelector("#decline-cookies");
+const mediaPlayers = Array.from(document.querySelectorAll(".media-video-player"));
+const cookiePreferenceKey = "rsvc-cookie-preference";
+
+function loadEmbeddedVideos() {
+	mediaPlayers.forEach((player) => {
+		const videoId = player.dataset.videoId;
+		const title = player.dataset.videoTitle;
+		const iframe = document.createElement("iframe");
+		iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+		iframe.title = title;
+		iframe.loading = "lazy";
+		iframe.referrerPolicy = "strict-origin-when-cross-origin";
+		iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+		iframe.allowFullscreen = true;
+		player.replaceChildren(iframe);
+	});
+}
+
+function showYouTubeLinks() {
+	mediaPlayers.forEach((player) => {
+		const videoId = player.dataset.videoId;
+		const title = player.dataset.videoTitle;
+		const link = document.createElement("a");
+		link.className = "media-video-link";
+		link.href = `https://www.youtube.com/watch?v=${videoId}`;
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		link.textContent = `Watch "${title}" on YouTube`;
+		player.replaceChildren(link);
+	});
+}
+
+function hideCookieBanner() {
+	cookieBanner.hidden = true;
+}
+
+let cookiePreference = null;
+try {
+	cookiePreference = window.localStorage.getItem(cookiePreferenceKey);
+} catch {
+	cookiePreference = null;
+}
+
+if (acceptCookiesButton && declineCookiesButton && cookieBanner) {
+	acceptCookiesButton.addEventListener("click", () => {
+		try {
+			window.localStorage.setItem(cookiePreferenceKey, "accepted");
+		} catch {}
+		hideCookieBanner();
+		loadEmbeddedVideos();
+	});
+
+	declineCookiesButton.addEventListener("click", () => {
+		try {
+			window.localStorage.setItem(cookiePreferenceKey, "declined");
+		} catch {}
+		hideCookieBanner();
+		showYouTubeLinks();
+	});
+
+	if (cookiePreference === "accepted") {
+		hideCookieBanner();
+		loadEmbeddedVideos();
+	} else if (cookiePreference === "declined") {
+		hideCookieBanner();
+		showYouTubeLinks();
+	} else {
+		cookieBanner.hidden = false;
+		showYouTubeLinks();
+	}
+}
