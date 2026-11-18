@@ -20,6 +20,10 @@ body {
 	text-decoration: none;
 }
 
+.topbar a img {
+	display: block;
+}
+
 /* Pushes the site name away from the navigation and emphasizes it. */
 .topbar .brand {
 	margin-right: auto;
