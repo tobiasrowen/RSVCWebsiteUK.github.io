@@ -37,8 +37,20 @@
             </ul>
         </nav>
     </header>
-    <main>
+    <main class="contact-page">
         <h1>Contact</h1>
+        <p>To get in contact with us please email us at <a href="mailto:info@rsventureconnectuk.org">info@rsventureconnectuk.org</a> or fill in this contact form:</p>
+        <section class="contact-card">
+            <form class="contact-form" action="submit_contact_form.php" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
     </main>
     <footer class="site-footer">
         <p>&copy; RS Venture Connect Class UK</p>
