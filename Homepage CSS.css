@@ -496,6 +496,10 @@ body {
     transform: scale(1.15);
 }
 
+.training-banner.tuning-banner-lowered img {
+    object-position: center 85%;
+}
+
 /* Full-width container for the displayed month. */
 .calendar-grid {
     width: 100%;
