@@ -361,6 +361,51 @@ body {
     text-align: center;
 }
 
+.documents-page {
+    max-width: 64rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.document-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e1e4e8;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: #f8fafc;
+}
+
+.document-card h2 {
+    margin-top: 0;
+}
+
+.document-card p {
+    flex-grow: 1;
+}
+
+.document-card a {
+    align-self: flex-start;
+    border-radius: 0.35rem;
+    padding: 0.65rem 1rem;
+    background: #174ea6;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.document-card a:hover,
+.document-card a:focus-visible {
+    background: #123d82;
+}
+
 .cookie-banner {
     position: fixed;
     z-index: 100;
