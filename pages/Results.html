@@ -1,7 +1,10 @@
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Homepage CSS.css">
     <title>RS Venture Connect Class UK - Results</title>
+    <script src="../Results%20JavaScript.js" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -40,10 +43,17 @@
         </nav>
     </header>
     <main>
-        <h1>National Rankings</h1>
-        <p>The National Rankings for the class will be published here. They will be updated regularly.</p>
-        <h1>Results</h1>
-        <p>Race results will be published here.</p>
+        <section class="national-rankings" aria-labelledby="national-rankings-heading">
+            <h1 id="national-rankings-heading">National Rankings</h1>
+            <p>The National Rankings for the class will be published here. They will be updated regularly.</p>
+            <p id="rankings-status" role="status" aria-live="polite">Loading national rankings…</p>
+            <div id="rankings-download"></div>
+            <div id="rankings-table" class="rankings-table-container"></div>
+        </section>
+        <section aria-labelledby="results-heading">
+            <h2 id="results-heading">Results</h2>
+            <p>Race results will be published here.</p>
+        </section>
     </main>
     <footer class="site-footer">
         <p>&copy; RS Venture Connect Class UK</p>
