@@ -108,13 +108,13 @@ async function loadRankings() {
 
         const { headers, records } = parseCsv(await response.text());
         if (headers.length === 0) {
-            rankingsStatus.textContent = "National rankings are not available yet; the CSV file is empty.";
+            rankingsStatus.textContent = "Ranking unavailable, please inform the webmaster.";
             return;
         }
 
         renderRankings(headers, records);
         rankingsStatus.textContent = records.length === 0
-            ? "The rankings CSV is available, but it contains no ranking rows yet."
+            ? "Ranking unavailable, please inform the webmaster."
             : `${records.length} national rankings loaded.`;
 
         const downloadLink = document.createElement("a");
@@ -124,9 +124,7 @@ async function loadRankings() {
         rankingsDownload.replaceChildren(downloadLink);
     } catch (error) {
         console.error("Unable to load national rankings CSV.", error);
-        rankingsStatus.textContent = window.location.protocol === "file:"
-            ? "Serve the site over HTTP or HTTPS to load the rankings CSV."
-            : `National rankings could not be loaded: ${error.message}`;
+        rankingsStatus.textContent = "Ranking unavailable, please inform the webmaster.";
     }
 }
 
