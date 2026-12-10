@@ -1,9 +1,58 @@
+:root {
+	color-scheme: light dark;
+	--page-background: #ffffff;
+	--text-color: #333333;
+	--header-background: #ffffff;
+	--header-text: #000000;
+	--surface-background: #ffffff;
+	--surface-muted: #f8fafc;
+	--surface-subtle: #f3f4f6;
+	--surface-highlight: #f1f5f9;
+	--surface-accent: #e8f0fe;
+	--text-strong: #172033;
+	--text-muted: #64748b;
+	--border-color: #cbd5e1;
+	--border-subtle: #e1e4e8;
+	--border-strong: #d1d5db;
+	--border-grid: #e5e7eb;
+	--accent-color: #174ea6;
+	--accent-hover: #123d82;
+	--accent-text: #ffffff;
+	--nav-hover: #98999b;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--page-background: #121212;
+		--text-color: #e5e7eb;
+		--header-background: #1b1b1b;
+		--header-text: #f3f4f6;
+		--surface-background: #202124;
+		--surface-muted: #24262a;
+		--surface-subtle: #292b30;
+		--surface-highlight: #303238;
+		--surface-accent: #25334a;
+		--text-strong: #e5e7eb;
+		--text-muted: #a1a1aa;
+		--border-color: #4b5563;
+		--border-subtle: #45484f;
+		--border-strong: #525762;
+		--border-grid: #3f4249;
+		--accent-color: #9dbdfd;
+		--accent-hover: #c1d4ff;
+		--accent-text: #101827;
+		--nav-hover: #3b3d42;
+	}
+}
+
 /* Removes the browser's default page margin before site layout is applied. */
 body {
 	margin: 0;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+	background: var(--page-background);
+	color: var(--text-color);
 }
 
 .topbar {
@@ -12,8 +61,8 @@ body {
 	gap: 1.5rem;
 	min-height: 4rem;
 	padding: 0 1.5rem;
-	background: #ffffff;
-	color: #000000;
+	background: var(--header-background);
+	color: var(--header-text);
 	font: 500 1rem/1.4 Helvetica, sans-serif;
 }
 
@@ -67,11 +116,11 @@ body {
 .topbar nav li:focus-within > a,
 .topbar nav li:hover > button,
 .topbar nav li:focus-within > button {
-	background: #98999b;
+	background: var(--nav-hover);
 }
 
 /* Positions dropdowns below their parent and styles them as floating panels.
-   The dark text color contrasts with the dropdown's white background. */
+   Theme colors keep the menu readable in light and dark modes. */
 .topbar .dropdown {
 	position: absolute;
 	z-index: 10;
@@ -81,11 +130,11 @@ body {
 	min-width: 12rem;
 	margin: 0;
 	padding: 0.4rem;
-	border: 1px solid #e2e8f0;
+	border: 1px solid var(--border-color);
 	border-radius: 0.5rem;
-	background: #fff;
+	background: var(--surface-background);
 	box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 18%);
-	color: #172033;
+	color: var(--text-strong);
 	list-style: none;
 }
 
@@ -106,7 +155,7 @@ body {
 .topbar .dropdown a:hover,
 .topbar .dropdown a:focus-visible {
 	outline: none;
-	background: #f1f5f9;
+	background: var(--surface-highlight);
 }
 
 /* Layers and cross-fades the sailing photos in a shallow banner. */
@@ -230,7 +279,7 @@ body {
     font-family: Helvetica, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
-    color: #333;
+    color: var(--text-color);
 }
 
 .site-footer {
@@ -239,9 +288,9 @@ body {
     justify-content: space-between;
     gap: 1rem;
     margin-top: auto;
-    border-top: 1px solid #cbd5e1;
+    border-top: 1px solid var(--border-color);
     padding: 1rem 1.5rem;
-    background: #f8fafc;
+    background: var(--surface-muted);
 }
 
 .site-footer p {
@@ -249,16 +298,16 @@ body {
 }
 
 .site-footer a {
-    color: #174ea6;
+    color: var(--accent-color);
 }
 
 .cookie-consent-button {
     min-height: 2.5rem;
-    border: 1px solid #174ea6;
+    border: 1px solid var(--accent-color);
     border-radius: 0.35rem;
     padding: 0 1rem;
-    background: #174ea6;
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--accent-text);
     font: inherit;
     cursor: pointer;
 }
@@ -278,10 +327,10 @@ body {
 }
 
 .contact-card {
-    border: 1px solid #e1e4e8;
+    border: 1px solid var(--border-subtle);
     border-radius: 0.75rem;
     padding: clamp(1.25rem, 4vw, 2.5rem);
-    background: #f3f4f6;
+    background: var(--surface-subtle);
 }
 
 .contact-form {
@@ -298,10 +347,10 @@ body {
 .contact-form textarea {
     box-sizing: border-box;
     width: 100%;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 0.35rem;
     padding: 0.7rem 0.8rem;
-    background: #fff;
+    background: var(--surface-background);
     color: inherit;
     font: inherit;
 }
@@ -313,7 +362,7 @@ body {
 
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible {
-    outline: 2px solid #174ea6;
+    outline: 2px solid var(--accent-color);
     outline-offset: 2px;
 }
 
@@ -323,14 +372,14 @@ body {
     border: 0;
     border-radius: 0.35rem;
     padding: 0.7rem 1.25rem;
-    background: #174ea6;
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--accent-text);
     font: inherit;
     cursor: pointer;
 }
 
 .contact-form button:hover {
-    background: #123d82;
+    background: var(--accent-hover);
 }
 
 .media-videos {
@@ -354,10 +403,10 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 100%;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 0.4rem;
     padding: 1rem;
-    color: #174ea6;
+    color: var(--accent-color);
     text-align: center;
 }
 
@@ -377,10 +426,10 @@ body {
 .document-card {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e1e4e8;
+    border: 1px solid var(--border-subtle);
     border-radius: 0.75rem;
     padding: 1.25rem;
-    background: #f8fafc;
+    background: var(--surface-muted);
 }
 
 .document-card h2 {
@@ -395,15 +444,15 @@ body {
     align-self: flex-start;
     border-radius: 0.35rem;
     padding: 0.65rem 1rem;
-    background: #174ea6;
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--accent-text);
     font-weight: 600;
     text-decoration: none;
 }
 
 .document-card a:hover,
 .document-card a:focus-visible {
-    background: #123d82;
+    background: var(--accent-hover);
 }
 
 .cookie-banner {
@@ -419,9 +468,9 @@ body {
     max-width: 60rem;
     margin: 0 auto;
     padding: 1rem 1.25rem;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 0.5rem;
-    background: #fff;
+    background: var(--surface-background);
     box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 20%);
 }
 
@@ -441,7 +490,7 @@ body {
 
 .cookie-banner-actions button {
     min-height: 2.5rem;
-    border: 1px solid #174ea6;
+    border: 1px solid var(--accent-color);
     border-radius: 0.35rem;
     padding: 0 1rem;
     font: inherit;
@@ -449,13 +498,13 @@ body {
 }
 
 #accept-cookies {
-    background: #174ea6;
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--accent-text);
 }
 
 #decline-cookies {
-    background: #fff;
-    color: #174ea6;
+    background: var(--surface-background);
+    color: var(--accent-color);
 }
 
 @media (max-width: 600px) {
@@ -494,12 +543,12 @@ body {
 .specifications-table th,
 .specifications-table td {
     padding: 0.75rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-strong);
     text-align: left;
 }
 
 .specifications-table thead {
-    background: #f1f5f9;
+    background: var(--surface-highlight);
 }
 
 .specifications-table tbody th {
@@ -537,13 +586,13 @@ body {
 
 .rankings-table th,
 .rankings-table td {
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-strong);
     padding: 0.65rem 0.75rem;
     text-align: left;
 }
 
 .rankings-table th {
-    background: #f1f5f9;
+    background: var(--surface-highlight);
 }
 
 .national-rankings {
@@ -551,7 +600,7 @@ body {
 }
 
 .national-rankings #rankings-download a {
-    color: #174ea6;
+    color: var(--accent-color);
     font-weight: 600;
 }
 
@@ -599,16 +648,16 @@ body {
 .calendar-controls button,
 .calendar-controls select {
     min-height: 2.25rem;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 1.125rem;
-    background: #fff;
-    color: #333;
+    background: var(--surface-background);
+    color: var(--text-color);
     font: inherit;
 }
 
 .calendar-today {
     padding: 0 1.1rem;
-    color: #174ea6;
+    color: var(--accent-color);
     cursor: pointer;
 }
 
@@ -645,25 +694,25 @@ body {
 
 .calendar-month {
     min-width: 0;
-    background: #fff;
+    background: var(--surface-background);
 }
 
 .calendar-days {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--border-grid);
 }
 
 .calendar-weekday,
 .calendar-day {
-    border-right: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid var(--border-grid);
+    border-bottom: 1px solid var(--border-grid);
 }
 
 .calendar-weekday {
     height: 3.75rem;
     padding: 0.55rem 0.5rem 0;
-    color: #174ea6;
+    color: var(--accent-color);
     font-size: 0.75rem;
     text-align: left;
 }
@@ -677,14 +726,14 @@ body {
 .calendar-date {
     height: 1.5rem;
     margin-bottom: 0.15rem;
-    color: #174ea6;
+    color: var(--accent-color);
     font-size: 0.85rem;
     line-height: 1.5rem;
     text-align: center;
 }
 
 .calendar-day-outside .calendar-date {
-    color: #9ca3af;
+    color: var(--text-muted);
 }
 
 .calendar-day-today .calendar-date {
@@ -692,16 +741,16 @@ body {
     margin-left: auto;
     margin-right: auto;
     border-radius: 50%;
-    background: #174ea6;
-    color: #fff;
+    background: var(--accent-color);
+    color: var(--accent-text);
 }
 
 .calendar-event {
     overflow: hidden;
     margin: 0.1rem 0;
     border-radius: 0.2rem;
-    background: #e8f0fe;
-    color: #174ea6;
+    background: var(--surface-accent);
+    color: var(--accent-color);
     font-size: 0.75rem;
     line-height: 1.25rem;
     padding: 0 0.35rem;
