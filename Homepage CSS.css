@@ -120,6 +120,10 @@ body {
 	display: block;
 }
 
+.mobile-menu-toggle {
+	display: none;
+}
+
 /* Gives each dropdown link a full-width, padded click target. */
 .topbar .dropdown a {
 	display: block;
@@ -232,8 +236,7 @@ body {
 	}
 }
 
-/* Adapts the navigation for narrow screens by wrapping items and reducing
-   spacing and padding. */
+/* Keeps the primary navigation collapsed until requested on narrow screens. */
 @media (max-width: 600px) {
 	.topbar {
 		flex-wrap: wrap;
@@ -247,33 +250,67 @@ body {
 	}
 
 	.topbar .brand {
-		width: calc(100% - 7.25rem);
+		flex: 1;
+		min-width: 0;
 		margin-right: 0;
 		font-size: 1rem;
 	}
 
-	.topbar nav {
+	.mobile-menu-toggle {
+		display: grid;
+		width: 44px;
+		height: 44px;
+		place-items: center;
+		border: 1px solid var(--border-color);
+		border-radius: 0.4rem;
+		background: var(--surface-background);
+		color: var(--text-strong);
+		font: inherit;
+		font-size: 1.5rem;
+		cursor: pointer;
+	}
+
+	.topbar nav.mobile-nav-collapsible {
+		display: none;
 		width: 100%;
 	}
 
+	.topbar nav.mobile-nav-collapsible.is-open {
+		display: block;
+	}
+
 	.topbar nav > ul {
-		flex-wrap: wrap;
+		align-items: stretch;
+		flex-direction: column;
+		gap: 0;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.topbar nav li > a,
 	.topbar nav li > button {
+		box-sizing: border-box;
+		width: 100%;
 		min-height: 44px;
 		padding: 0.65rem 0.75rem;
+		text-align: left;
 	}
 
 	.topbar nav li {
 		max-width: 100%;
 	}
 
-	.topbar .dropdown {
+	.topbar nav .dropdown {
 		position: static;
-		min-width: 12rem;
-		max-width: calc(100vw - 2rem);
+		display: block;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0 0 0.35rem 0.75rem;
+		border: 0;
+		border-left: 2px solid var(--border-subtle);
+		border-radius: 0;
+		padding: 0 0 0 0.5rem;
+		background: transparent;
 		box-shadow: none;
 	}
 
@@ -324,7 +361,7 @@ body {
 	}
 
 	.media-videos {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	img,
@@ -581,7 +618,7 @@ body {
 
 @media (max-width: 600px) {
     .media-videos {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .cookie-banner {
