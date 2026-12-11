@@ -1,5 +1,5 @@
 :root {
-	color-scheme: light dark;
+	color-scheme: light;
 	--page-background: #ffffff;
 	--text-color: #333333;
 	--header-background: #ffffff;
@@ -21,28 +21,27 @@
 	--nav-hover: #98999b;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--page-background: #121212;
-		--text-color: #e5e7eb;
-		--header-background: #1b1b1b;
-		--header-text: #f3f4f6;
-		--surface-background: #202124;
-		--surface-muted: #24262a;
-		--surface-subtle: #292b30;
-		--surface-highlight: #303238;
-		--surface-accent: #25334a;
-		--text-strong: #e5e7eb;
-		--text-muted: #a1a1aa;
-		--border-color: #4b5563;
-		--border-subtle: #45484f;
-		--border-strong: #525762;
-		--border-grid: #3f4249;
-		--accent-color: #9dbdfd;
-		--accent-hover: #c1d4ff;
-		--accent-text: #101827;
-		--nav-hover: #3b3d42;
-	}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--page-background: #121212;
+	--text-color: #e5e7eb;
+	--header-background: #1b1b1b;
+	--header-text: #f3f4f6;
+	--surface-background: #202124;
+	--surface-muted: #24262a;
+	--surface-subtle: #292b30;
+	--surface-highlight: #303238;
+	--surface-accent: #25334a;
+	--text-strong: #e5e7eb;
+	--text-muted: #a1a1aa;
+	--border-color: #4b5563;
+	--border-subtle: #45484f;
+	--border-strong: #525762;
+	--border-grid: #3f4249;
+	--accent-color: #9dbdfd;
+	--accent-hover: #c1d4ff;
+	--accent-text: #101827;
+	--nav-hover: #3b3d42;
 }
 
 /* Removes the browser's default page margin before site layout is applied. */
