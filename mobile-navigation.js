@@ -76,7 +76,7 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 
 		const arrangeMobileLinks = () => {
 			if (mobileViewport.matches) {
-				aboutSubmenu.prepend(homeItem);
+				menuList.insertBefore(homeItem, aboutItem);
 				if (aboutLink.parentElement === aboutItem) {
 					aboutLink.replaceWith(aboutToggle);
 				}
