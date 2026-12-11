@@ -116,6 +116,23 @@
             events[isoDate] = [ryaDinghyShow];
         }
 
+        const swissInvitationalCup = "Swiss Invitational Cup 2027 - RSVC (Geneva, Lake Leman, Switzerland)";
+        const swissInvitationalCupStart = new Date(2027, 4, 18);
+        const swissInvitationalCupEnd = new Date(2027, 4, 23);
+
+        for (
+            let dateValue = swissInvitationalCupStart;
+            dateValue <= swissInvitationalCupEnd;
+            dateValue.setDate(dateValue.getDate() + 1)
+        ) {
+            const isoDate = [
+                dateValue.getFullYear(),
+                String(dateValue.getMonth() + 1).padStart(2, "0"),
+                String(dateValue.getDate()).padStart(2, "0")
+            ].join("-");
+            events[isoDate] = [swissInvitationalCup];
+        }
+
         // Rebuild the dropdown around the displayed year so users can choose nearby years.
         function updateMonthOptions() {
             const selectedValue = monthSelect.value;
