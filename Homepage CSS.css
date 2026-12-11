@@ -298,6 +298,22 @@ body {
 		text-align: left;
 	}
 
+	.topbar nav li > .mobile-submenu-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.mobile-submenu-toggle::after {
+		content: "⌄";
+		font-size: 1.25rem;
+		transition: transform 150ms ease;
+	}
+
+	.mobile-submenu-toggle[aria-expanded="true"]::after {
+		transform: rotate(180deg);
+	}
+
 	.topbar nav li {
 		max-width: 100%;
 	}

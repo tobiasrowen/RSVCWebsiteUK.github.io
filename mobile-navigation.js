@@ -17,12 +17,16 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 	const resultsItem = getTopLevelItem("Results");
 	const contactItem = getTopLevelItem("Contact");
 	const aboutLink = aboutItem?.querySelector(":scope > a");
+	const resultsLink = resultsItem?.querySelector(":scope > a");
 	const aboutToggle = document.createElement("button");
+	const resultsToggle = document.createElement("button");
 	const aboutSubmenu = aboutItem?.querySelector(":scope > ul.dropdown");
 	const trainingToggle = trainingItem?.querySelector(":scope > button");
 	const trainingSubmenu = trainingItem?.querySelector(":scope > ul.dropdown");
 	const eventsToggle = eventsItem?.querySelector(":scope > button");
 	const eventsSubmenu = eventsItem?.querySelector(":scope > ul.dropdown");
+	const resultsSubmenu = document.createElement("ul");
+	resultsSubmenu.className = "dropdown";
 
 	const navigationId = `primary-navigation-${index + 1}`;
 	const toggle = document.createElement("button");
@@ -30,17 +34,33 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 
 	if (
 		homeItem && aboutItem && trainingItem && eventsItem && resultsItem && contactItem &&
-		aboutLink && aboutSubmenu && trainingToggle && trainingSubmenu && eventsToggle && eventsSubmenu
+		aboutLink && resultsLink && aboutSubmenu && trainingToggle && trainingSubmenu &&
+		eventsToggle && eventsSubmenu
 	) {
 		const mobileViewport = window.matchMedia("(max-width: 600px)");
 		const submenuToggles = [
 			{ button: aboutToggle, submenu: aboutSubmenu, label: "About" },
 			{ button: trainingToggle, submenu: trainingSubmenu, label: "Training" },
 			{ button: eventsToggle, submenu: eventsSubmenu, label: "Events" },
+			{ button: resultsToggle, submenu: resultsSubmenu, label: "Results" },
 		];
 
 		aboutToggle.type = "button";
 		aboutToggle.textContent = aboutLink.textContent.trim();
+		resultsToggle.type = "button";
+		resultsToggle.textContent = resultsLink.textContent.trim();
+		[
+			["National Rankings", "Results.html#national-rankings-heading"],
+			["Race Results", "Results.html#results-heading"],
+		].forEach(([label, href]) => {
+			const listItem = document.createElement("li");
+			const link = document.createElement("a");
+			link.href = href;
+			link.textContent = label;
+			listItem.append(link);
+			resultsSubmenu.append(listItem);
+		});
+
 		submenuToggles.forEach(({ button, submenu, label }) => {
 			submenu.id = `${navigationId}-${label.toLowerCase()}-submenu`;
 			button.addEventListener("click", () => {
@@ -58,16 +78,29 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 			if (mobileViewport.matches) {
 				aboutSubmenu.prepend(homeItem);
 				aboutSubmenu.append(contactItem);
-				eventsSubmenu.append(resultsItem);
-				submenuToggles.forEach(({ button, submenu }) => {
-					button.setAttribute("aria-controls", submenu.id);
-				});
 				if (aboutLink.parentElement === aboutItem) {
 					aboutLink.replaceWith(aboutToggle);
 				}
+				if (resultsLink.parentElement === resultsItem) {
+					resultsLink.replaceWith(resultsToggle);
+				}
+				if (resultsSubmenu.parentElement !== resultsItem) {
+					resultsItem.append(resultsSubmenu);
+				}
+				submenuToggles.forEach(({ button, submenu }) => {
+					button.setAttribute("aria-controls", submenu.id);
+					button.setAttribute("aria-label", button.textContent.trim());
+					button.classList.add("mobile-submenu-toggle");
+				});
 			} else {
 				if (aboutToggle.parentElement === aboutItem) {
 					aboutToggle.replaceWith(aboutLink);
+				}
+				if (resultsToggle.parentElement === resultsItem) {
+					resultsToggle.replaceWith(resultsLink);
+				}
+				if (resultsSubmenu.parentElement === resultsItem) {
+					resultsSubmenu.remove();
 				}
 				menuList.insertBefore(homeItem, aboutItem);
 				menuList.append(resultsItem, contactItem);
@@ -78,6 +111,8 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 				if (!mobileViewport.matches) {
 					button.removeAttribute("aria-controls");
 					button.removeAttribute("aria-expanded");
+					button.removeAttribute("aria-label");
+					button.classList.remove("mobile-submenu-toggle");
 				} else {
 					button.setAttribute("aria-expanded", "false");
 				}
