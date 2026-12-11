@@ -114,10 +114,12 @@ body {
 	list-style: none;
 }
 
-/* Reveals a dropdown when its parent is hovered or contains keyboard focus. */
-.topbar nav li:hover > .dropdown,
-.topbar nav li:focus-within > .dropdown {
-	display: block;
+/* Reveals desktop dropdowns on hover or keyboard focus. */
+@media (min-width: 601px) {
+	.topbar nav li:hover > .dropdown,
+	.topbar nav li:focus-within > .dropdown {
+		display: block;
+	}
 }
 
 .mobile-menu-toggle {
@@ -302,7 +304,7 @@ body {
 
 	.topbar nav .dropdown {
 		position: static;
-		display: block;
+		display: none;
 		min-width: 0;
 		max-width: 100%;
 		margin: 0 0 0.35rem 0.75rem;
@@ -312,6 +314,10 @@ body {
 		padding: 0 0 0 0.5rem;
 		background: transparent;
 		box-shadow: none;
+	}
+
+	.topbar nav .dropdown.is-open {
+		display: block;
 	}
 
 	.hero-carousel {
