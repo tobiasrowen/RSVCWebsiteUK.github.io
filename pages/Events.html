@@ -4,6 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Homepage CSS.css">
     <title>RS Venture Connect Class UK - Events</title>
+    <script src="events-data.js"></script>
     <script src="../mobile-navigation.js" defer></script>
 </head>
 <body>
@@ -44,16 +45,73 @@
     </header>
     <main>
         <h1>Upcoming events</h1>
-        <article>
-            <h2><a href="https://www.rya.org.uk/dinghy-show/" target="_blank" rel="noopener noreferrer">RYA Dinghy Show</a></h2>
-            <p>20-21 February 2027</p>
-        </article>
-        <article>
-            <h2><a href="https://www.sailing.org/events/" target="_blank" rel="noopener noreferrer">World Sailing Champions</a></h2>
-            <p>Gdynia, Poland</p>
-            <p>22 July-1 August 2027</p>
-        </article>
+        <div id="events-list"></div>
     </main>
+    <script>
+        const eventsList = document.querySelector("#events-list");
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        function parseEventDate(dateString) {
+            const [year, month, day] = dateString.split("-").map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function formatEventDates(startDate, endDate) {
+            const start = parseEventDate(startDate);
+            const end = parseEventDate(endDate);
+            const startMonth = monthNames[start.getMonth()];
+            const endMonth = monthNames[end.getMonth()];
+
+            if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+                return `${start.getDate()}-${end.getDate()} ${startMonth} ${start.getFullYear()}`;
+            }
+
+            return `${start.getDate()} ${startMonth}-${end.getDate()} ${endMonth} ${end.getFullYear()}`;
+        }
+
+        [...window.calendarEvents]
+            .sort((firstEvent, secondEvent) => firstEvent.startDate.localeCompare(secondEvent.startDate))
+            .forEach((eventDetails) => {
+                const article = document.createElement("article");
+                article.id = eventDetails.id;
+
+                const heading = document.createElement("h2");
+                heading.textContent = eventDetails.title;
+                article.appendChild(heading);
+
+                if (eventDetails.location) {
+                    const location = document.createElement("p");
+                    location.textContent = eventDetails.location;
+                    article.appendChild(location);
+                }
+
+                const dates = document.createElement("p");
+                dates.textContent = formatEventDates(eventDetails.startDate, eventDetails.endDate);
+                article.appendChild(dates);
+
+                const links = document.createElement("p");
+                if (eventDetails.website) {
+                    const website = document.createElement("a");
+                    website.href = eventDetails.website;
+                    website.target = "_blank";
+                    website.rel = "noopener noreferrer";
+                    website.textContent = "Official event website";
+                    links.appendChild(website);
+                    links.append(" | ");
+                }
+
+                const calendarLink = document.createElement("a");
+                calendarLink.href = `About-Calendar.html#${eventDetails.id}`;
+                calendarLink.textContent = "View in calendar";
+                links.appendChild(calendarLink);
+                article.appendChild(links);
+
+                eventsList.appendChild(article);
+            });
+    </script>
     <footer class="site-footer">
         <p>&copy; RS Venture Connect Class UK</p>
         <a href="Cookie-Policy.html">Cookie Policy</a>

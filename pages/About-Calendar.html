@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../Homepage CSS.css">
     <title>RS Venture Connect Class UK</title>
     <link rel="stylesheet" href="../Homepage CSS.css">
+    <script src="events-data.js"></script>
     <script src="../mobile-navigation.js" defer></script>
 </head>
 <body>
@@ -79,59 +80,42 @@
         ];
         const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-        // Add event labels with ISO date keys, for example:
-        // "2027-05-22": ["10am Racing", "2pm Club meeting"].
         const events = {};
-        const worldSailingChampions = "World Sailing Champions in Gdynia, Poland";
-        const worldSailingStart = new Date(2027, 6, 22);
-        const worldSailingEnd = new Date(2027, 7, 1);
-
-        for (
-            let dateValue = worldSailingStart;
-            dateValue <= worldSailingEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
+        function formatIsoDate(dateValue) {
+            return [
                 dateValue.getFullYear(),
                 String(dateValue.getMonth() + 1).padStart(2, "0"),
                 String(dateValue.getDate()).padStart(2, "0")
             ].join("-");
-            events[isoDate] = [worldSailingChampions];
         }
 
-        const ryaDinghyShow = "RYA Dinghy Show";
-        const ryaDinghyShowStart = new Date(2027, 1, 20);
-        const ryaDinghyShowEnd = new Date(2027, 1, 21);
-
-        for (
-            let dateValue = ryaDinghyShowStart;
-            dateValue <= ryaDinghyShowEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
-                dateValue.getFullYear(),
-                String(dateValue.getMonth() + 1).padStart(2, "0"),
-                String(dateValue.getDate()).padStart(2, "0")
-            ].join("-");
-            events[isoDate] = [ryaDinghyShow];
+        function parseEventDate(dateString) {
+            const [year, month, day] = dateString.split("-").map(Number);
+            return new Date(year, month - 1, day);
         }
 
-        const swissInvitationalCup = "Swiss Invitational Cup 2027 - RSVC (Geneva, Lake Leman, Switzerland)";
-        const swissInvitationalCupStart = new Date(2027, 4, 18);
-        const swissInvitationalCupEnd = new Date(2027, 4, 23);
+        window.calendarEvents.forEach((eventDetails) => {
+            const startDate = parseEventDate(eventDetails.startDate);
+            const endDate = parseEventDate(eventDetails.endDate);
+            const eventText = eventDetails.location
+                ? `${eventDetails.title} in ${eventDetails.location}`
+                : eventDetails.title;
 
-        for (
-            let dateValue = swissInvitationalCupStart;
-            dateValue <= swissInvitationalCupEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
-                dateValue.getFullYear(),
-                String(dateValue.getMonth() + 1).padStart(2, "0"),
-                String(dateValue.getDate()).padStart(2, "0")
-            ].join("-");
-            events[isoDate] = [swissInvitationalCup];
-        }
+            for (
+                let dateValue = startDate;
+                dateValue <= endDate;
+                dateValue.setDate(dateValue.getDate() + 1)
+            ) {
+                const isoDate = formatIsoDate(dateValue);
+                if (!events[isoDate]) {
+                    events[isoDate] = [];
+                }
+                events[isoDate].push({
+                    text: eventText,
+                    id: eventDetails.id
+                });
+            }
+        });
 
         // Rebuild the dropdown around the displayed year so users can choose nearby years.
         function updateMonthOptions() {
@@ -207,10 +191,11 @@
                     date.setAttribute("aria-current", "date");
                 }
 
-                (events[isoDate] || []).forEach((eventText) => {
-                    const event = document.createElement("div");
+                (events[isoDate] || []).forEach((eventDetails) => {
+                    const event = document.createElement("a");
                     event.className = "calendar-event";
-                    event.textContent = eventText;
+                    event.href = `Events.html#${eventDetails.id}`;
+                    event.textContent = eventDetails.text;
                     date.appendChild(event);
                 });
 
@@ -238,7 +223,17 @@
             showMonth(currentDate.getMonth(), currentDate.getFullYear());
         });
 
-        showMonth(currentMonth, currentYear);
+        const linkedEvent = window.calendarEvents.find(
+            (eventDetails) => eventDetails.id === window.location.hash.slice(1)
+        );
+        const linkedEventDate = linkedEvent
+            ? parseEventDate(linkedEvent.startDate)
+            : null;
+        if (linkedEventDate) {
+            showMonth(linkedEventDate.getMonth(), linkedEventDate.getFullYear());
+        } else {
+            showMonth(currentMonth, currentYear);
+        }
     </script>
     <footer class="site-footer">
         <p>&copy; RS Venture Connect Class UK</p>
