@@ -79,59 +79,36 @@
         ];
         const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-        // Add event labels with ISO date keys, for example:
-        // "2027-05-22": ["10am Racing", "2pm Club meeting"].
-        const events = {};
-        const worldSailingChampions = "World Sailing Champions in Gdynia, Poland";
-        const worldSailingStart = new Date(2027, 6, 22);
-        const worldSailingEnd = new Date(2027, 7, 1);
-
-        for (
-            let dateValue = worldSailingStart;
-            dateValue <= worldSailingEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
-                dateValue.getFullYear(),
-                String(dateValue.getMonth() + 1).padStart(2, "0"),
-                String(dateValue.getDate()).padStart(2, "0")
-            ].join("-");
-            events[isoDate] = [worldSailingChampions];
-        }
-
-        const ryaDinghyShow = "RYA Dinghy Show";
-        const ryaDinghyShowStart = new Date(2027, 1, 20);
-        const ryaDinghyShowEnd = new Date(2027, 1, 21);
-
-        for (
-            let dateValue = ryaDinghyShowStart;
-            dateValue <= ryaDinghyShowEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
-                dateValue.getFullYear(),
-                String(dateValue.getMonth() + 1).padStart(2, "0"),
-                String(dateValue.getDate()).padStart(2, "0")
-            ].join("-");
-            events[isoDate] = [ryaDinghyShow];
-        }
-
-        const swissInvitationalCup = "Swiss Invitational Cup 2027 - RSVC (Geneva, Lake Leman, Switzerland)";
-        const swissInvitationalCupStart = new Date(2027, 4, 18);
-        const swissInvitationalCupEnd = new Date(2027, 4, 23);
-
-        for (
-            let dateValue = swissInvitationalCupStart;
-            dateValue <= swissInvitationalCupEnd;
-            dateValue.setDate(dateValue.getDate() + 1)
-        ) {
-            const isoDate = [
-                dateValue.getFullYear(),
-                String(dateValue.getMonth() + 1).padStart(2, "0"),
-                String(dateValue.getDate()).padStart(2, "0")
-            ].join("-");
-            events[isoDate] = [swissInvitationalCup];
-        }
+        // Event dates use inclusive ISO ranges (YYYY-MM-DD), which can be compared directly.
+        const events = [
+            {
+                id: "world-sailing-champions",
+                title: "World Sailing Champions in Gdynia, Poland",
+                startDate: "2027-07-22",
+                endDate: "2027-08-01",
+                location: "Gdynia, Poland"
+            },
+            {
+                id: "rya-dinghy-show",
+                title: "RYA Dinghy Show",
+                startDate: "2027-02-20",
+                endDate: "2027-02-21"
+            },
+            {
+                id: "swiss-invitational-cup-2027",
+                title: "Swiss Invitational Cup 2027 - RSVC (Geneva, Lake Leman, Switzerland)",
+                startDate: "2027-05-18",
+                endDate: "2027-05-23",
+                location: "Geneva, Lake Leman, Switzerland"
+            },
+            {
+                id: "mysore-inclusive-championship",
+                title: "Mysore International Inclusive Championship (Royal Mysore SC, India)",
+                startDate: "2027-08-28",
+                endDate: "2027-09-04",
+                location: "Royal Mysore SC, India"
+            }
+        ];
 
         // Rebuild the dropdown around the displayed year so users can choose nearby years.
         function updateMonthOptions() {
@@ -207,12 +184,18 @@
                     date.setAttribute("aria-current", "date");
                 }
 
-                (events[isoDate] || []).forEach((eventText) => {
-                    const event = document.createElement("div");
-                    event.className = "calendar-event";
-                    event.textContent = eventText;
-                    date.appendChild(event);
-                });
+                events
+                    .filter((eventItem) => eventItem.startDate <= isoDate && isoDate <= eventItem.endDate)
+                    .forEach((eventItem) => {
+                        const event = document.createElement("a");
+                        event.className = "calendar-event";
+                        event.textContent = eventItem.title;
+                        event.href = `Events.html#${eventItem.id}`;
+                        event.title = eventItem.location
+                            ? `${eventItem.title} - ${eventItem.location}`
+                            : eventItem.title;
+                        date.appendChild(event);
+                    });
 
                 date.setAttribute("aria-label", `${day} ${monthNames[dateValue.getMonth()]} ${dateValue.getFullYear()}`);
                 days.appendChild(date);
