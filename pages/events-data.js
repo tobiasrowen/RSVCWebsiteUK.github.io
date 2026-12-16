@@ -20,5 +20,13 @@ window.calendarEvents = [
         startDate: "2027-07-22",
         endDate: "2027-08-01",
         website: "https://www.sailing.org/events/"
+    },
+    {
+        id: "mysore-inclusive-championship",
+        title: "Mysore International Inclusive Championship",
+        location: "Royal Mysore SC, India",
+        startDate: "2027-08-28",
+        endDate: "2027-09-04",
+        website: "https://www.sailing.org/regatta/mysore-international-inclusive-championship?ref=IND202708IIP"
     }
 ];
