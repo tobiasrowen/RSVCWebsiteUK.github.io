@@ -177,6 +177,59 @@ body {
 	object-position: center 30%;
 }
 
+.page-hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	min-height: clamp(10rem, 18vw, 15rem);
+	align-items: flex-end;
+	overflow: hidden;
+	margin-bottom: 2rem;
+	background: #10233f;
+	color: #fff;
+}
+
+.page-hero::after {
+	position: absolute;
+	z-index: 0;
+	inset: 0;
+	background: linear-gradient(0deg, rgb(0 0 0 / 70%), transparent 75%);
+	content: "";
+}
+
+.page-hero img {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 55%;
+}
+
+.page-hero-results img {
+	object-position: center 90%;
+}
+
+.page-hero-guidance img {
+	object-position: center 40%;
+}
+
+.page-hero-guidance {
+	min-height: clamp(12rem, 22vw, 18rem);
+}
+
+.page-hero h1 {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	padding: clamp(1.5rem, 5vw, 4rem);
+	color: #fff;
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	line-height: 1.1;
+	text-shadow: 0 2px 6px rgb(0 0 0 / 65%);
+}
+
 .hero-carousel-arrow {
 	position: absolute;
 	z-index: 1;
@@ -543,13 +596,15 @@ body {
 }
 
 @media (max-width: 900px) {
-    .documents-grid {
+    .documents-grid,
+    .team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    .documents-grid {
+    .documents-grid,
+    .team-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -696,6 +751,49 @@ body {
     height: 12rem;
     border-radius: 50%;
     object-fit: cover;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 76rem;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+}
+
+.team-member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: var(--surface-muted);
+    text-align: center;
+}
+
+.team-member-card .team-member-photo,
+.team-member-placeholder {
+    width: min(100%, 12rem);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.team-member-placeholder {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-highlight);
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.team-member-card h2,
+.team-member-card p {
+    margin: 0;
 }
 
 .rankings-table-container {
