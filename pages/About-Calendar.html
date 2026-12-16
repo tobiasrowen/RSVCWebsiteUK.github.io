@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../Homepage CSS.css">
     <title>RS Venture Connect Class UK</title>
     <link rel="stylesheet" href="../Homepage CSS.css">
+    <script src="events-data.js"></script>
     <script src="../mobile-navigation.js" defer></script>
 </head>
 <body>
@@ -79,6 +80,7 @@
         ];
         const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+<<<<<<< HEAD
         // Event dates use inclusive ISO ranges (YYYY-MM-DD), which can be compared directly.
         const events = [
             {
@@ -109,6 +111,44 @@
                 location: "Royal Mysore SC, India"
             }
         ];
+=======
+        const events = {};
+        function formatIsoDate(dateValue) {
+            return [
+                dateValue.getFullYear(),
+                String(dateValue.getMonth() + 1).padStart(2, "0"),
+                String(dateValue.getDate()).padStart(2, "0")
+            ].join("-");
+        }
+
+        function parseEventDate(dateString) {
+            const [year, month, day] = dateString.split("-").map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        window.calendarEvents.forEach((eventDetails) => {
+            const startDate = parseEventDate(eventDetails.startDate);
+            const endDate = parseEventDate(eventDetails.endDate);
+            const eventText = eventDetails.location
+                ? `${eventDetails.title} in ${eventDetails.location}`
+                : eventDetails.title;
+
+            for (
+                let dateValue = startDate;
+                dateValue <= endDate;
+                dateValue.setDate(dateValue.getDate() + 1)
+            ) {
+                const isoDate = formatIsoDate(dateValue);
+                if (!events[isoDate]) {
+                    events[isoDate] = [];
+                }
+                events[isoDate].push({
+                    text: eventText,
+                    id: eventDetails.id
+                });
+            }
+        });
+>>>>>>> 082e3a583e8c2f9665b8e7a4b1e0f15e1b1a84e1
 
         // Rebuild the dropdown around the displayed year so users can choose nearby years.
         function updateMonthOptions() {
@@ -184,6 +224,7 @@
                     date.setAttribute("aria-current", "date");
                 }
 
+<<<<<<< HEAD
                 events
                     .filter((eventItem) => eventItem.startDate <= isoDate && isoDate <= eventItem.endDate)
                     .forEach((eventItem) => {
@@ -196,6 +237,15 @@
                             : eventItem.title;
                         date.appendChild(event);
                     });
+=======
+                (events[isoDate] || []).forEach((eventDetails) => {
+                    const event = document.createElement("a");
+                    event.className = "calendar-event";
+                    event.href = `Events.html#${eventDetails.id}`;
+                    event.textContent = eventDetails.text;
+                    date.appendChild(event);
+                });
+>>>>>>> 082e3a583e8c2f9665b8e7a4b1e0f15e1b1a84e1
 
                 date.setAttribute("aria-label", `${day} ${monthNames[dateValue.getMonth()]} ${dateValue.getFullYear()}`);
                 days.appendChild(date);
@@ -221,7 +271,17 @@
             showMonth(currentDate.getMonth(), currentDate.getFullYear());
         });
 
-        showMonth(currentMonth, currentYear);
+        const linkedEvent = window.calendarEvents.find(
+            (eventDetails) => eventDetails.id === window.location.hash.slice(1)
+        );
+        const linkedEventDate = linkedEvent
+            ? parseEventDate(linkedEvent.startDate)
+            : null;
+        if (linkedEventDate) {
+            showMonth(linkedEventDate.getMonth(), linkedEventDate.getFullYear());
+        } else {
+            showMonth(currentMonth, currentYear);
+        }
     </script>
     <footer class="site-footer">
         <p>&copy; RS Venture Connect Class UK</p>
