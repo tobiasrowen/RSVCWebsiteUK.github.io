@@ -21,6 +21,10 @@
 	--nav-hover: #98999b;
 }
 
+html {
+	font-size: clamp(16px, calc(11.2px + 0.333333vw), 24px);
+}
+
 /* Removes the browser's default page margin before site layout is applied. */
 body {
 	margin: 0;
@@ -54,6 +58,11 @@ main {
 
 .topbar a img {
 	display: block;
+}
+
+.topbar > a:first-child img {
+	width: clamp(9.375rem, 10vw, 14rem);
+	height: auto;
 }
 
 /* Pushes the site name away from the navigation and emphasizes it. */
@@ -216,19 +225,28 @@ main {
 	object-position: center 90%;
 }
 
+.page-hero-documents {
+	min-height: clamp(12rem, 20vw, 48rem);
+}
+
+.page-hero.page-hero-documents h1 {
+	font-size: clamp(2rem, 5vw, 6rem);
+}
+
 .page-hero-documents img {
 	object-position: center 85%;
+	transform: scale(1.15);
 }
 
 @media (max-width: 900px) {
 	.page-hero-documents img {
-		object-position: center 78%;
+		object-position: center 100%;
 	}
 }
 
-@media (max-width: 600px) {
-	.page-hero-documents img {
-		object-position: center 72%;
+@media (max-width: 1100px) {
+	.page-hero-documents {
+		align-items: flex-start;
 	}
 }
 
