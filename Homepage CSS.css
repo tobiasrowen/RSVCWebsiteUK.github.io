@@ -216,6 +216,10 @@ main {
 	object-position: center 90%;
 }
 
+.page-hero-documents img {
+	object-position: center 85%;
+}
+
 .page-hero-guidance img {
 	object-position: center 40%;
 }
