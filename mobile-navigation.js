@@ -37,7 +37,7 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 		aboutLink && resultsLink && aboutSubmenu && trainingToggle && trainingSubmenu &&
 		eventsToggle && eventsSubmenu
 	) {
-		const mobileViewport = window.matchMedia("(max-width: 600px)");
+		const mobileViewport = window.matchMedia("(max-width: 800px)");
 		const submenuToggles = [
 			{ button: aboutToggle, submenu: aboutSubmenu, label: "About" },
 			{ button: trainingToggle, submenu: trainingSubmenu, label: "Training" },
@@ -150,7 +150,7 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 	});
 
 	navigation.addEventListener("click", (event) => {
-		if (event.target instanceof HTMLAnchorElement && window.matchMedia("(max-width: 600px)").matches) {
+		if (event.target instanceof HTMLAnchorElement && window.matchMedia("(max-width: 800px)").matches) {
 			toggle.setAttribute("aria-expanded", "false");
 			toggle.setAttribute("aria-label", "Open navigation menu");
 			navigation.classList.remove("is-open");

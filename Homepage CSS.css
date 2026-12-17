@@ -119,7 +119,7 @@ main {
 }
 
 /* Reveals desktop dropdowns on hover or keyboard focus. */
-@media (min-width: 601px) {
+@media (min-width: 801px) {
 	.topbar nav li:hover > .dropdown,
 	.topbar nav li:focus-within > .dropdown {
 		display: block;
@@ -220,6 +220,18 @@ main {
 	object-position: center 85%;
 }
 
+@media (max-width: 900px) {
+	.page-hero-documents img {
+		object-position: center 78%;
+	}
+}
+
+@media (max-width: 600px) {
+	.page-hero-documents img {
+		object-position: center 72%;
+	}
+}
+
 .page-hero-guidance img {
 	object-position: center 40%;
 }
@@ -301,7 +313,7 @@ main {
 }
 
 /* Keeps the primary navigation collapsed until requested on narrow screens. */
-@media (max-width: 600px) {
+@media (max-width: 800px) {
 	.topbar {
 		flex-wrap: wrap;
 		gap: 0.5rem;
