@@ -15,6 +15,16 @@ class RankingsUploadError(Exception):
     """Raised when a rankings upload cannot be completed."""
 
 
+def load_upload_inputs(document_path, headers_json):
+    """Read the selected JSON document and parse the custom headers."""
+
+    document = json.loads(Path(document_path).read_text(encoding="utf-8"))
+    headers = json.loads(headers_json)
+    if not isinstance(headers, dict):
+        raise ValueError("Custom headers must be a JSON object.")
+    return document, headers
+
+
 def upload_rankings_json(url, method, document, headers=None, timeout=20):
     """Send rankings JSON to an HTTP(S) endpoint and return its status and body."""
 
@@ -111,8 +121,7 @@ def main(argv=None):
         parser.error("provide --url or set RANKINGS_API_URL")
 
     try:
-        document = json.loads(args.document.read_text(encoding="utf-8"))
-        headers = json.loads(args.headers)
+        document, headers = load_upload_inputs(args.document, args.headers)
         status, body = upload_rankings_json(
             args.url,
             args.method,

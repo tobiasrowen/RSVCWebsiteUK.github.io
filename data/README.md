@@ -29,5 +29,11 @@ export RANKINGS_API_HEADERS='{"Authorization":"Bearer YOUR_TOKEN"}'
 python3 scripts/upload_rankings.py rankings.json --url https://api.example.com/rankings
 ```
 
-The endpoint must accept the JSON document's schema; this uploader does not
-change the website's existing CSV-based rankings display.
+The [RSVCUK-ranking desktop application](https://github.com/tobiasrowen/RSVCUK-ranking)
+exports a versioned JSON document containing the ranking period, events, and
+crew results. The uploader sends that document unchanged; see the full schema
+and API reference in [the uploader documentation](../scripts/README.md).
+
+The website currently displays rankings from CSV and GitHub Pages cannot
+receive HTTP uploads. Publishing the application's JSON export through an API
+requires a separate server-side receiver.
