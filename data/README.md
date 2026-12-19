@@ -7,7 +7,7 @@ decided later. Standard quoted CSV fields (including commas and line breaks)
 are supported.
 
 The page displays a download link when the file is available. Replace this
-file with each new export to publish updated rankings.
+file with each new export to publish updated CSV rankings.
 
 ## Uploading rankings to an API
 
@@ -21,11 +21,10 @@ python3 scripts/upload_rankings.py rankings.json --url https://api.example.com/r
 ```
 
 Custom headers can be provided as a JSON object with `--headers`, or through
-`RANKINGS_API_HEADERS`. For example, use an environment variable for
-credentials rather than putting secrets in shell history:
+`RANKINGS_API_HEADERS`. For credentials, load the variable from a local secret
+manager rather than entering a literal token in a command or committing it:
 
 ```sh
-export RANKINGS_API_HEADERS='{"Authorization":"Bearer YOUR_TOKEN"}'
 python3 scripts/upload_rankings.py rankings.json --url https://api.example.com/rankings
 ```
 
@@ -34,6 +33,10 @@ exports a versioned JSON document containing the ranking period, events, and
 crew results. The uploader sends that document unchanged; see the full schema
 and API reference in [the uploader documentation](../scripts/README.md).
 
-The website currently displays rankings from CSV and GitHub Pages cannot
-receive HTTP uploads. Publishing the application's JSON export through an API
-requires a separate server-side receiver.
+Once Supabase is configured, the public Results page displays the latest
+versioned JSON upload and offers it for download. Until the first JSON upload,
+it falls back to this CSV file. The JSON table includes an event selector for
+each crew. GitHub Pages itself cannot receive HTTP uploads; the Supabase Edge
+Function handles authenticated publishing. See
+[the uploader documentation](../scripts/README.md) for deployment and account
+setup.

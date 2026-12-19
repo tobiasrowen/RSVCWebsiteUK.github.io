@@ -861,6 +861,16 @@ body {
     background: var(--surface-highlight);
 }
 
+.rankings-event-select {
+    max-width: min(100%, 22rem);
+    padding: 0.45rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.35rem;
+    background: var(--surface-background);
+    color: var(--text-color);
+    font: inherit;
+}
+
 .national-rankings {
     margin-bottom: 2rem;
 }

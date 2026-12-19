@@ -73,7 +73,7 @@ try:
                 "eventResults": [{"position": 1, "points": 10}],
             }],
         },
-        headers={"Authorization": "Bearer YOUR_TOKEN"},
+        headers={"x-rankings-upload-token": "YOUR_RANDOM_TOKEN"},
         timeout=20,
     )
 except (ValueError, RankingsUploadError) as error:
@@ -111,7 +111,7 @@ custom headers are a JSON object passed with `--headers`:
 python3 scripts/upload_rankings.py rankings.json \
   --url https://api.example.com/rankings \
   --method PUT \
-  --headers '{"Authorization":"Bearer YOUR_TOKEN"}'
+  --headers '{"x-rankings-upload-token":"YOUR_RANDOM_TOKEN"}'
 ```
 
 Alternatively, configure `RANKINGS_API_URL`, `RANKINGS_API_METHOD`, and
@@ -136,13 +136,53 @@ API and validation as the command-line uploader. It requires Python's Tkinter
 GUI package (on some Linux distributions this is provided separately as
 `python3-tk`).
 
-The website's existing rankings page still reads CSV. GitHub Pages is static
-and cannot receive these HTTP uploads; a server-side receiver is required to
-accept and publish the JSON.
+## Website rankings publication
 
-## Website admin/member portal
+The public Results page reads rankings from Supabase when configured and falls
+back to `data/national-rankings.csv` until the first JSON upload. GitHub Pages
+is static; the Supabase database and Edge Function receive uploads.
 
-The website is hosted as static GitHub Pages content. A secure admin login and
-members-only section need a server-side authentication/API backend; do not put
-API credentials or admin passwords in browser JavaScript. The website portal
-is deferred until a backend is selected.
+The Members page and its login interface are temporarily removed while the
+planned MySportsClub site is being set up. See
+[the Members section README](../members%20section%20read%20me.md).
+
+### Configure and deploy
+
+1. Create a Supabase project.
+2. Install the Supabase CLI and link this repository to the project:
+
+   ```sh
+   supabase login
+   supabase link --project-ref YOUR_PROJECT_REF
+   supabase db push
+   ```
+
+3. In the Supabase dashboard's Edge Function secrets, set:
+   * `RANKINGS_UPLOAD_TOKEN` to a randomly generated, high-entropy token.
+   * `ALLOWED_ORIGINS` to `https://tobiasrowen.github.io`.
+   * `RANKINGS_SUPABASE_SECRET_KEY` to the project's secret key.
+
+   Generate the upload token locally with `openssl rand -hex 32` and enter its
+   output directly into Supabase. Never put the upload token or secret key in
+   the repository or browser configuration. Then deploy the function:
+
+   ```sh
+   supabase functions deploy upload-rankings
+   ```
+
+   The function authorizes uploads only with the
+   `x-rankings-upload-token` header used by the ranking application's
+   built-in uploader. It validates the version 1 document before replacing
+   the published ranking. The service-role key is only used inside Supabase
+   and must never be copied into the website or desktop application.
+
+4. Set `url` and `anonKey` in `supabase-config.js` to the project's URL and
+   publishable key. This public key is safe to expose because database writes
+   are restricted by RLS and the Edge Function.
+5. Deploy the website. For the ranking application's uploader, set the
+   endpoint to `https://YOUR_PROJECT_REF.supabase.co/functions/v1/upload-rankings`,
+   choose `POST`, and add
+   `{"x-rankings-upload-token":"YOUR_RANDOM_TOKEN"}` as the custom headers.
+
+Never put the upload token or a Supabase secret/service key in
+`supabase-config.js`.
