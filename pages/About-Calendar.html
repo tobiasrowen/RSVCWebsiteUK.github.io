@@ -194,7 +194,7 @@
                 (events[isoDate] || []).forEach((eventDetails) => {
                     const event = document.createElement("a");
                     event.className = "calendar-event";
-                    event.href = `Events.html#${eventDetails.id}`;
+                    event.href = `Events.html#${encodeURIComponent(eventDetails.id)}`;
                     event.textContent = eventDetails.text;
                     date.appendChild(event);
                 });
@@ -223,8 +223,11 @@
             showMonth(currentDate.getMonth(), currentDate.getFullYear());
         });
 
+        const linkedEventHash = window.location.hash.slice(1);
         const linkedEvent = window.calendarEvents.find(
-            (eventDetails) => eventDetails.id === window.location.hash.slice(1)
+            (eventDetails) =>
+                eventDetails.id === linkedEventHash ||
+                encodeURIComponent(eventDetails.id) === linkedEventHash
         );
         const linkedEventDate = linkedEvent
             ? parseEventDate(linkedEvent.startDate)
