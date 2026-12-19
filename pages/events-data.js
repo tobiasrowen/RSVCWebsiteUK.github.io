@@ -14,6 +14,12 @@ window.calendarEvents = [
         endDate: "2027-05-23"
     },
     {
+        id: "rutland-inaugural-inclusivity-regatta",
+        title: "Rutland Inaugural Inclusivity Regatta",
+        startDate: "2027-07-10",
+        endDate: "2027-07-11"
+    },
+    {
         id: "world-sailing-champions",
         title: "World Sailing Champions",
         location: "Gdynia, Poland",
@@ -28,5 +34,12 @@ window.calendarEvents = [
         startDate: "2027-08-28",
         endDate: "2027-09-04",
         website: "https://www.sailing.org/regatta/mysore-international-inclusive-championship?ref=IND202708IIP"
+    },
+    {
+        id: "para-nordic-championships",
+        title: "Para Nordic Championships",
+        startDate: "2027-09-04",
+        endDate: "2027-09-06",
+        website: "http://www.facebook.com/ParaNordics/"
     }
 ];
