@@ -60,6 +60,38 @@ main {
 	display: block;
 }
 
+.topbar [aria-current="page"]:not(.brand) {
+	text-decoration: underline;
+	text-decoration-thickness: 0.15em;
+	text-underline-offset: 0.25em;
+}
+
+.breadcrumb {
+	max-width: 64rem;
+	margin: 1rem auto 0;
+	padding: 0 1.5rem;
+	font-size: 0.875rem;
+}
+
+.breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.breadcrumb li:not(:last-child)::after {
+	margin-left: 0.35rem;
+	content: "/";
+	color: var(--text-muted);
+}
+
+.breadcrumb a {
+	color: var(--accent-color);
+}
+
 .topbar > a:first-child img {
 	width: clamp(9.375rem, 10vw, 14rem);
 	height: auto;
@@ -591,6 +623,12 @@ body {
 
 .contact-form button:hover {
     background: var(--accent-hover);
+}
+
+.contact-form-note,
+#contact-form-status {
+    margin: 0.75rem 0 0;
+    color: var(--text-muted);
 }
 
 .media-videos {

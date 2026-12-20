@@ -156,4 +156,88 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 			navigation.classList.remove("is-open");
 		}
 	});
+
+	const encodedPageFile = window.location.pathname.split("/").pop() || "HTML%20Homepage.html";
+	const pageFile = decodeURIComponent(encodedPageFile);
+	const aboutPages = new Set([
+		"About-Our-Team.html",
+		"About-Calendar.html",
+		"About-Sponsors.html",
+		"About-The-Boat.html",
+		"About-Documents.html",
+	]);
+	const trainingPages = new Set(["TrainingHome.html", "Tuning-Guide.html"]);
+	const eventPages = new Set(["Events.html", "Event-Guidance.html", "About-Calendar.html"]);
+	const categoryPages = {
+		"Contact.html": { label: "Contact", topLevel: "Contact" },
+		"Results.html": { label: "Results", topLevel: "Results" },
+	};
+
+	navigation.querySelectorAll("a").forEach((link) => {
+		if (link.getAttribute("href") === pageFile) {
+			link.setAttribute("aria-current", "page");
+		}
+	});
+
+	const setTopLevelCurrent = (label) => {
+		const topLevelItem = topLevelItems.find((item) => (
+			item.querySelector(":scope > a, :scope > button")?.textContent.trim() === label
+		));
+		topLevelItem?.querySelector(":scope > a, :scope > button")?.setAttribute("aria-current", "page");
+	};
+
+	if (aboutPages.has(pageFile)) {
+		setTopLevelCurrent("About");
+	} else if (trainingPages.has(pageFile)) {
+		setTopLevelCurrent("Training");
+	} else if (eventPages.has(pageFile)) {
+		setTopLevelCurrent("Events");
+	} else if (categoryPages[pageFile]) {
+		setTopLevelCurrent(categoryPages[pageFile].topLevel);
+	}
+
+	const main = document.querySelector("main");
+	if (main && pageFile !== "HTML Homepage.html") {
+		const pageHeading = main.querySelector("h1");
+		const pageLabel = pageHeading?.textContent.trim() || document.title.replace("RS Venture Connect Class UK - ", "");
+		let categoryLabel = "";
+		let categoryHref = "";
+		if (aboutPages.has(pageFile)) {
+			categoryLabel = "About";
+			categoryHref = "About-Our-Team.html";
+		} else if (trainingPages.has(pageFile)) {
+			categoryLabel = "Training";
+			categoryHref = "TrainingHome.html";
+		} else if (eventPages.has(pageFile)) {
+			categoryLabel = "Events";
+			categoryHref = "Events.html";
+		}
+
+		const breadcrumb = document.createElement("nav");
+		breadcrumb.className = "breadcrumb";
+		breadcrumb.setAttribute("aria-label", "Breadcrumb");
+		const list = document.createElement("ol");
+		const homeItem = document.createElement("li");
+		const homeLink = document.createElement("a");
+		homeLink.href = "HTML Homepage.html";
+		homeLink.textContent = "Home";
+		homeItem.append(homeLink);
+		list.append(homeItem);
+
+		if (categoryLabel) {
+			const categoryItem = document.createElement("li");
+			const categoryLink = document.createElement("a");
+			categoryLink.href = categoryHref;
+			categoryLink.textContent = categoryLabel;
+			categoryItem.append(categoryLink);
+			list.append(categoryItem);
+		}
+
+		const currentItem = document.createElement("li");
+		currentItem.setAttribute("aria-current", "page");
+		currentItem.textContent = pageLabel;
+		list.append(currentItem);
+		breadcrumb.append(list);
+		main.before(breadcrumb);
+	}
 });

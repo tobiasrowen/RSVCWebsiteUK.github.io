@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tobiasrowen.github.io/RSVCWebsiteUK.github.io/sitemap.xml
