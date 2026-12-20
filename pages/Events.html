@@ -54,12 +54,12 @@
             </ul>
         </nav>
     </header>
-    <main>
-        <section class="page-hero" aria-labelledby="upcoming-events-heading">
+    <main class="events-page">
+        <section class="page-hero page-hero-events" aria-labelledby="upcoming-events-heading">
             <img src="../media/Fleet%20Beating%201%20WSIC%202026.jpg" alt="A fleet of RS Venture Connect boats racing at the 2026 World Sailing Inclusion Championships">
             <h1 id="upcoming-events-heading">Upcoming events</h1>
         </section>
-        <div id="events-list"></div>
+        <div id="events-list" class="events-grid"></div>
     </main>
     <script>
         const eventsList = document.querySelector("#events-list");
@@ -91,6 +91,7 @@
             .forEach((eventDetails) => {
                 const article = document.createElement("article");
                 article.id = eventDetails.id;
+                article.className = "event-card";
 
                 const heading = document.createElement("h2");
                 heading.textContent = eventDetails.title;
@@ -103,10 +104,12 @@
                 }
 
                 const dates = document.createElement("p");
+                dates.className = "event-dates";
                 dates.textContent = formatEventDates(eventDetails.startDate, eventDetails.endDate);
                 article.appendChild(dates);
 
                 const links = document.createElement("p");
+                links.className = "event-links";
                 if (eventDetails.website) {
                     const website = document.createElement("a");
                     website.href = eventDetails.website;
@@ -118,7 +121,7 @@
                 }
 
                 const calendarLink = document.createElement("a");
-                calendarLink.href = `About-Calendar.html#${eventDetails.id}`;
+                calendarLink.href = `About-Calendar.html#${encodeURIComponent(eventDetails.id)}`;
                 calendarLink.textContent = "View in calendar";
                 links.appendChild(calendarLink);
                 article.appendChild(links);
