@@ -1,0 +1,80 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View UK RS Venture Connect national rankings and published race results.">
+    <link rel="stylesheet" href="/Homepage%20CSS.css">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="RS Venture Connect Class UK">
+    <link rel="canonical" href="https://rsventureconnectuk.co.uk/results/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RS Venture Connect Class UK">
+    <meta property="og:title" content="RS Venture Connect Results and National Rankings">
+    <meta property="og:description" content="View UK RS Venture Connect national rankings and published race results.">
+    <meta property="og:url" content="https://rsventureconnectuk.co.uk/results/">
+    <meta property="og:image" content="https://rsventureconnectuk.co.uk/media/WSIC_2025-12-4_083.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Results and National Rankings | RS Venture Connect UK</title>
+    <script src="/supabase-config.js" defer></script>
+    <script src="/Results%20JavaScript.js?v=2" defer></script>
+    <script src="/mobile-navigation.js?v=2" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="/home/" aria-label="Go to homepage"><img src="/media/Class Logo.png" alt="RS Venture Connect Class UK logo" width="150" height="100"></a>
+        <a class="brand" href="/home/">RS Venture Connect Class UK</a>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="/home/">Home</a></li>
+                <li><a href="/about/">About</a>
+                    <ul class="dropdown">
+                        <li><a href="/about/">Our Team</a></li>
+                        <li><a href="/about/calendar/">Calendar</a></li>
+                        <li><a href="/about/sponsors/">Sponsors</a></li>
+                        <li><a href="/about/the-boat/">About The Boat</a></li>
+                        <li><a href="/about/documents/">Documents</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <button type="button">Training</button>
+                    <ul class="dropdown">
+                        <li><a href="/training/">Coaching</a></li>
+                        <li><a href="/tuning-guide/">Tips and Tricks</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <button type="button">Events</button>
+                    <ul class="dropdown">
+                        <li><a href="/events/">Upcoming events</a></li>
+                        <li><a href="/event-guidance/">Event Guidance</a></li>
+                    </ul>
+                </li>
+                <li><a href="/results/">Results</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="page-hero page-hero-results" aria-labelledby="results-page-heading">
+            <img src="/media/WSIC_2025-12-4_083.jpg" alt="Two RS Venture Connect boats rounding a race mark">
+            <h1 id="results-page-heading">Results</h1>
+        </section>
+        <section class="national-rankings" aria-labelledby="national-rankings-heading">
+            <h2 id="national-rankings-heading">National Rankings</h2>
+            <p>The National Rankings for the class will be published here. They will be updated regularly.</p>
+            <p id="rankings-status" role="status" aria-live="polite">Loading national rankings…</p>
+            <div id="rankings-download"></div>
+            <div id="rankings-table" class="rankings-table-container"></div>
+        </section>
+        <section aria-labelledby="results-heading">
+            <h2 id="results-heading">Results</h2>
+            <p>Race results will be published here.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; RS Venture Connect Class UK</p>
+        <a href="/cookie-policy/">Cookie Policy</a>
+    </footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const csvPath = "../data/national-rankings.csv";
+const csvPath = "/data/national-rankings.csv";
 const rankingsStatus = document.querySelector("#rankings-status");
 const rankingsDownload = document.querySelector("#rankings-download");
 const rankingsTable = document.querySelector("#rankings-table");

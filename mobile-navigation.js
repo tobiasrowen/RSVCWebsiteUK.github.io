@@ -50,8 +50,8 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 		resultsToggle.type = "button";
 		resultsToggle.textContent = resultsLink.textContent.trim();
 		[
-			["National Rankings", "Results.html#national-rankings-heading"],
-			["Race Results", "Results.html#results-heading"],
+			["National Rankings", "/results/#national-rankings-heading"],
+			["Race Results", "/results/#results-heading"],
 		].forEach(([label, href]) => {
 			const listItem = document.createElement("li");
 			const link = document.createElement("a");
@@ -157,24 +157,24 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 		}
 	});
 
-	const encodedPageFile = window.location.pathname.split("/").pop() || "HTML%20Homepage.html";
-	const pageFile = decodeURIComponent(encodedPageFile);
+	const pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
 	const aboutPages = new Set([
-		"About-Our-Team.html",
-		"About-Calendar.html",
-		"About-Sponsors.html",
-		"About-The-Boat.html",
-		"About-Documents.html",
+		"/about",
+		"/about/calendar",
+		"/about/sponsors",
+		"/about/the-boat",
+		"/about/documents",
 	]);
-	const trainingPages = new Set(["TrainingHome.html", "Tuning-Guide.html"]);
-	const eventPages = new Set(["Events.html", "Event-Guidance.html", "About-Calendar.html"]);
+	const trainingPages = new Set(["/training", "/tuning-guide"]);
+	const eventPages = new Set(["/events", "/event-guidance", "/about/calendar"]);
 	const categoryPages = {
-		"Contact.html": { label: "Contact", topLevel: "Contact" },
-		"Results.html": { label: "Results", topLevel: "Results" },
+		"/contact": { label: "Contact", topLevel: "Contact" },
+		"/results": { label: "Results", topLevel: "Results" },
 	};
 
 	navigation.querySelectorAll("a").forEach((link) => {
-		if (link.getAttribute("href") === pageFile) {
+		const linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/+$/, "") || "/";
+		if (linkPath === pagePath) {
 			link.setAttribute("aria-current", "page");
 		}
 	});
@@ -186,31 +186,31 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 		topLevelItem?.querySelector(":scope > a, :scope > button")?.setAttribute("aria-current", "page");
 	};
 
-	if (aboutPages.has(pageFile)) {
+	if (aboutPages.has(pagePath)) {
 		setTopLevelCurrent("About");
-	} else if (trainingPages.has(pageFile)) {
+	} else if (trainingPages.has(pagePath)) {
 		setTopLevelCurrent("Training");
-	} else if (eventPages.has(pageFile)) {
+	} else if (eventPages.has(pagePath)) {
 		setTopLevelCurrent("Events");
-	} else if (categoryPages[pageFile]) {
-		setTopLevelCurrent(categoryPages[pageFile].topLevel);
+	} else if (categoryPages[pagePath]) {
+		setTopLevelCurrent(categoryPages[pagePath].topLevel);
 	}
 
 	const main = document.querySelector("main");
-	if (main && pageFile !== "HTML Homepage.html") {
+	if (main && pagePath !== "/home") {
 		const pageHeading = main.querySelector("h1");
 		const pageLabel = pageHeading?.textContent.trim() || document.title.replace("RS Venture Connect Class UK - ", "");
 		let categoryLabel = "";
 		let categoryHref = "";
-		if (aboutPages.has(pageFile)) {
+		if (aboutPages.has(pagePath)) {
 			categoryLabel = "About";
-			categoryHref = "About-Our-Team.html";
-		} else if (trainingPages.has(pageFile)) {
+			categoryHref = "/about/";
+		} else if (trainingPages.has(pagePath)) {
 			categoryLabel = "Training";
-			categoryHref = "TrainingHome.html";
-		} else if (eventPages.has(pageFile)) {
+			categoryHref = "/training/";
+		} else if (eventPages.has(pagePath)) {
 			categoryLabel = "Events";
-			categoryHref = "Events.html";
+			categoryHref = "/events/";
 		}
 
 		const breadcrumb = document.createElement("nav");
@@ -219,7 +219,7 @@ document.querySelectorAll(".topbar nav[aria-label='Main navigation']").forEach((
 		const list = document.createElement("ol");
 		const homeItem = document.createElement("li");
 		const homeLink = document.createElement("a");
-		homeLink.href = "HTML Homepage.html";
+		homeLink.href = "/home/";
 		homeLink.textContent = "Home";
 		homeItem.append(homeLink);
 		list.append(homeItem);

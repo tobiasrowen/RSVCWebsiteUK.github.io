@@ -159,7 +159,7 @@ planned MySportsClub site is being set up. See
 
 3. In the Supabase dashboard's Edge Function secrets, set:
    * `RANKINGS_UPLOAD_TOKEN` to a randomly generated, high-entropy token.
-   * `ALLOWED_ORIGINS` to `https://tobiasrowen.github.io`.
+   * `ALLOWED_ORIGINS` to `https://rsventureconnectuk.co.uk`.
    * `RANKINGS_SUPABASE_SECRET_KEY` to the project's secret key.
 
    Generate the upload token locally with `openssl rand -hex 32` and enter its

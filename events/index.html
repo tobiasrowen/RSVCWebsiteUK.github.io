@@ -1,0 +1,137 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upcoming UK and international RS Venture Connect class events, venues and official event links.">
+    <link rel="stylesheet" href="/Homepage%20CSS.css">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="RS Venture Connect Class UK">
+    <link rel="canonical" href="https://rsventureconnectuk.co.uk/events/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RS Venture Connect Class UK">
+    <meta property="og:title" content="Upcoming RS Venture Connect Events">
+    <meta property="og:description" content="Upcoming UK and international RS Venture Connect class events, venues and official event links.">
+    <meta property="og:url" content="https://rsventureconnectuk.co.uk/events/">
+    <meta property="og:image" content="https://rsventureconnectuk.co.uk/media/Fleet%20Beating%201%20WSIC%202026.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Upcoming RS Venture Connect Events | RS Venture Connect UK</title>
+    <script src="/pages/events-data.js"></script>
+    <script src="/mobile-navigation.js?v=2" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="/home/" aria-label="Go to homepage"><img src="/media/Class Logo.png" alt="RS Venture Connect Class UK logo" width="150" height="100"></a>
+        <a class="brand" href="/home/">RS Venture Connect Class UK</a>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="/home/">Home</a></li>
+                <li><a href="/about/">About</a>
+                    <ul class="dropdown">
+                        <li><a href="/about/">Our Team</a></li>
+                        <li><a href="/about/calendar/">Calendar</a></li>
+                        <li><a href="/about/sponsors/">Sponsors</a></li>
+                        <li><a href="/about/the-boat/">About The Boat</a></li>
+                        <li><a href="/about/documents/">Documents</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <button type="button">Training</button>
+                    <ul class="dropdown">
+                        <li><a href="/training/">Coaching</a></li>
+                        <li><a href="/tuning-guide/">Tips and Tricks</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <button type="button">Events</button>
+                    <ul class="dropdown">
+                        <li><a href="/events/">Upcoming events</a></li>
+                        <li><a href="/event-guidance/">Event Guidance</a></li>
+                    </ul>
+                </li>
+                <li><a href="/results/">Results</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="events-page">
+        <section class="page-hero page-hero-events" aria-labelledby="upcoming-events-heading">
+            <img src="/media/Fleet%20Beating%201%20WSIC%202026.jpg" alt="A fleet of RS Venture Connect boats racing at the 2026 World Sailing Inclusion Championships">
+            <h1 id="upcoming-events-heading">Upcoming events</h1>
+        </section>
+        <div id="events-list" class="events-grid"></div>
+    </main>
+    <script>
+        const eventsList = document.querySelector("#events-list");
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        function parseEventDate(dateString) {
+            const [year, month, day] = dateString.split("-").map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function formatEventDates(startDate, endDate) {
+            const start = parseEventDate(startDate);
+            const end = parseEventDate(endDate);
+            const startMonth = monthNames[start.getMonth()];
+            const endMonth = monthNames[end.getMonth()];
+
+            if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+                return `${start.getDate()}-${end.getDate()} ${startMonth} ${start.getFullYear()}`;
+            }
+
+            return `${start.getDate()} ${startMonth}-${end.getDate()} ${endMonth} ${end.getFullYear()}`;
+        }
+
+        [...window.calendarEvents]
+            .sort((firstEvent, secondEvent) => firstEvent.startDate.localeCompare(secondEvent.startDate))
+            .forEach((eventDetails) => {
+                const article = document.createElement("article");
+                article.id = eventDetails.id;
+                article.className = "event-card";
+
+                const heading = document.createElement("h2");
+                heading.textContent = eventDetails.title;
+                article.appendChild(heading);
+
+                if (eventDetails.location) {
+                    const location = document.createElement("p");
+                    location.textContent = eventDetails.location;
+                    article.appendChild(location);
+                }
+
+                const dates = document.createElement("p");
+                dates.className = "event-dates";
+                dates.textContent = formatEventDates(eventDetails.startDate, eventDetails.endDate);
+                article.appendChild(dates);
+
+                const links = document.createElement("p");
+                links.className = "event-links";
+                if (eventDetails.website) {
+                    const website = document.createElement("a");
+                    website.href = eventDetails.website;
+                    website.target = "_blank";
+                    website.rel = "noopener noreferrer";
+                    website.textContent = "Official event website";
+                    links.appendChild(website);
+                    links.append(" | ");
+                }
+
+                const calendarLink = document.createElement("a");
+                calendarLink.href = `/about/calendar/#${encodeURIComponent(eventDetails.id)}`;
+                calendarLink.textContent = "View in calendar";
+                links.appendChild(calendarLink);
+                article.appendChild(links);
+
+                eventsList.appendChild(article);
+            });
+    </script>
+    <footer class="site-footer">
+        <p>&copy; RS Venture Connect Class UK</p>
+        <a href="/cookie-policy/">Cookie Policy</a>
+    </footer>
+</body>
+</html>

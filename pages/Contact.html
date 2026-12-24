@@ -1,96 +1,13 @@
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact the UK RS Venture Connect Class Association by email or using the class contact form.">
-    <link rel="stylesheet" href="../Homepage CSS.css">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="RS Venture Connect Class UK">
-    <link rel="canonical" href="https://tobiasrowen.github.io/RSVCWebsiteUK.github.io/pages/Contact.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="RS Venture Connect Class UK">
-    <meta property="og:title" content="Contact RS Venture Connect UK">
-    <meta property="og:description" content="Contact the UK RS Venture Connect Class Association by email or using the class contact form.">
-    <meta property="og:url" content="https://tobiasrowen.github.io/RSVCWebsiteUK.github.io/pages/Contact.html">
-    <meta name="twitter:card" content="summary">
-    <title>Contact | RS Venture Connect UK</title>
-    <script src="../mobile-navigation.js?v=2" defer></script>
+    <meta name="robots" content="noindex, follow">
+    <meta http-equiv="refresh" content="0; url=/contact/">
+    <title>Page moved | RS Venture Connect Class UK</title>
 </head>
 <body>
-    <header class="topbar">
-        <a href="HTML%20Homepage.html" aria-label="Go to homepage"><img src="../media/Class Logo.png" alt="RS Venture Connect Class UK logo" width="150" height="100"></a>
-        <a class="brand" href="HTML%20Homepage.html">RS Venture Connect Class UK</a>
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="HTML%20Homepage.html">Home</a></li>
-                <li><a href="About-Our-Team.html">About</a>
-                    <ul class="dropdown">
-                        <li><a href="About-Our-Team.html">Our Team</a></li>
-                        <li><a href="About-Calendar.html">Calendar</a></li>
-                        <li><a href="About-Sponsors.html">Sponsors</a></li>
-                        <li><a href="About-The-Boat.html">About The Boat</a></li>
-                        <li><a href="About-Documents.html">Documents</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <button type="button">Training</button>
-                    <ul class="dropdown">
-                        <li><a href="TrainingHome.html">Coaching</a></li>
-                        <li><a href="Tuning-Guide.html">Tips and Tricks</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <button type="button">Events</button>
-                    <ul class="dropdown">
-                        <li><a href="Events.html">Upcoming events</a></li>
-                        <li><a href="Event-Guidance.html">Event Guidance</a></li>
-                    </ul>
-                </li>
-                <li><a href="Results.html">Results</a></li>
-                <li><a href="Contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main class="contact-page">
-        <h1>Contact</h1>
-        <p>To contact us, email <a href="mailto:info@rsventureconnectuk.org">info@rsventureconnectuk.org</a> or use the form below.</p>
-        <section class="contact-card">
-            <form class="contact-form" id="contact-form">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" required>
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-                <button type="submit">Open email app</button>
-                <p class="contact-form-note">This form opens a draft in your email app. Your details are not stored on this website.</p>
-                <p id="contact-form-status" role="status" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
-    <footer class="site-footer">
-        <p>&copy; RS Venture Connect Class UK</p>
-        <a href="Cookie-Policy.html">Cookie Policy</a>
-    </footer>
-    <script>
-        const contactForm = document.querySelector("#contact-form");
-        const contactStatus = document.querySelector("#contact-form-status");
-
-        contactForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const formData = new FormData(contactForm);
-            const name = String(formData.get("name")).trim();
-            const email = String(formData.get("email")).trim();
-            const subject = String(formData.get("subject")).trim();
-            const message = String(formData.get("message")).trim();
-            const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-            const mailtoUrl = `mailto:info@rsventureconnectuk.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-            contactStatus.textContent = "Opening your email app...";
-            window.location.href = mailtoUrl;
-        });
-    </script>
+    <p>This page has moved. <a href="/contact/">Open the new page</a>.</p>
 </body>
 </html>

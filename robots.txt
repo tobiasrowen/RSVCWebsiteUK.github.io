@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tobiasrowen.github.io/RSVCWebsiteUK.github.io/sitemap.xml
+Sitemap: https://rsventureconnectuk.co.uk/sitemap.xml
