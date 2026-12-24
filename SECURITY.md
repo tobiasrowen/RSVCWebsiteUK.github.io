@@ -14,4 +14,4 @@ currently being supported with security updates.
 
 ## Reporting a Vulnerability
 
-Please email tobiasrowen@gmail.com ASAP
+Please email TBC ASAP

@@ -53,7 +53,7 @@
     </header>
     <main class="contact-page">
         <h1>Contact</h1>
-        <p>To contact us, email <a href="mailto:info@rsventureconnectuk.org">info@rsventureconnectuk.org</a> or use the form below.</p>
+        <p>To contact us, email <a href="mailto:TBC">TBC</a> or use the form below.</p>
         <section class="contact-card">
             <form class="contact-form" id="contact-form">
                 <label for="name">Name</label>
@@ -86,7 +86,7 @@
             const subject = String(formData.get("subject")).trim();
             const message = String(formData.get("message")).trim();
             const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-            const mailtoUrl = `mailto:info@rsventureconnectuk.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const mailtoUrl = `mailto:TBC?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
             contactStatus.textContent = "Opening your email app...";
             window.location.href = mailtoUrl;
