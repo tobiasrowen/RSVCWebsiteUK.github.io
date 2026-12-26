@@ -39,6 +39,10 @@ main {
 	margin-inline: 0.40625%;
 }
 
+.welcome-message {
+	text-align: center;
+}
+
 .topbar {
 	display: flex;
 	align-items: center;
